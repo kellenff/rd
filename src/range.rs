@@ -64,6 +64,29 @@ impl Range {
     }
 }
 
+/// A set of `Range`s. Answers `contains(line_num)` for any 1-indexed line.
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub struct RangeSet(Vec<Range>);
+
+impl RangeSet {
+    /// Parse a comma-separated list of range specs.
+    /// Each entry in `strs` is one comma-separated chunk (clap's `value_delimiter = ','`).
+    pub fn parse_many(strs: &[String]) -> Result<Self, String> {
+        let mut ranges = Vec::with_capacity(strs.len());
+        for chunk in strs {
+            for piece in chunk.split(',') {
+                let r = Range::parse(piece)?;
+                ranges.push(r);
+            }
+        }
+        Ok(RangeSet(ranges))
+    }
+
+    pub fn contains(&self, line_num: usize) -> bool {
+        self.0.iter().any(|r| r.contains(line_num))
+    }
+}
+
 #[cfg(test)]
 mod parse_tests {
     use super::Range;
@@ -165,5 +188,54 @@ mod contains_tests {
         assert!(r.contains(7));
         assert!(!r.contains(6));
         assert!(!r.contains(8));
+    }
+}
+
+#[cfg(test)]
+mod rangeset_tests {
+    use super::{Range, RangeSet};
+
+    #[test]
+    fn empty_set_contains_nothing() {
+        let rs = RangeSet::parse_many(&[]).unwrap();
+        assert!(!rs.contains(1));
+        assert!(!rs.contains(100));
+    }
+
+    #[test]
+    fn single_range_string() {
+        let rs = RangeSet::parse_many(&["10-20".into()]).unwrap();
+        assert!(rs.contains(10));
+        assert!(rs.contains(15));
+        assert!(rs.contains(20));
+        assert!(!rs.contains(9));
+        assert!(!rs.contains(21));
+    }
+
+    #[test]
+    fn comma_separated_multi_range() {
+        let rs = RangeSet::parse_many(&["10-20,30-40".into()]).unwrap();
+        assert!(rs.contains(15));
+        assert!(rs.contains(35));
+        assert!(!rs.contains(25));
+    }
+
+    #[test]
+    fn comma_separated_with_single() {
+        let rs = RangeSet::parse_many(&["2-3,7".into()]).unwrap();
+        assert!(rs.contains(2));
+        assert!(rs.contains(3));
+        assert!(rs.contains(7));
+        assert!(!rs.contains(4));
+    }
+
+    #[test]
+    fn empty_piece_err() {
+        assert!(RangeSet::parse_many(&["10,,20".into()]).is_err());
+    }
+
+    #[test]
+    fn invalid_piece_err() {
+        assert!(RangeSet::parse_many(&["10-abc".into()]).is_err());
     }
 }
