@@ -1,0 +1,8 @@
+{
+  // Start from the sensible-default rule set
+  "default": true,
+
+  // Relax rules that fight typical docs prose
+  "MD013": false,  // line length — long URLs and tables shouldn't wrap
+  "MD041": false   // first line top-level heading — front matter often sits there
+}
