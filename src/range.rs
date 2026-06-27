@@ -38,6 +38,10 @@ impl Range {
                 .map_err(|_| format!("invalid start '{}'", start_str))?
         };
 
+        if start == 0 {
+            return Err("line numbers are 1-indexed".into());
+        }
+
         let end: Option<usize> = if end_str.is_empty() {
             None
         } else {
@@ -158,6 +162,12 @@ mod parse_tests {
     #[test]
     fn parse_malformed_double_dash_err() {
         assert!(Range::parse("-5-").is_err());
+    }
+
+    #[test]
+    fn parse_zero_start_err() {
+        assert!(Range::parse("0").is_err());
+        assert!(Range::parse("0-5").is_err());
     }
 
     #[test]

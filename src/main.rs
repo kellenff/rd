@@ -9,7 +9,7 @@ use std::process::ExitCode;
 
 /// Read files with optional line ranges.
 #[derive(Parser)]
-#[command(name = "rd", about = "Read files with optional line ranges")]
+#[command(name = "rd", version, about = "Read files with optional line ranges")]
 struct Cli {
     /// File to read. If FILE is "-", or if FILE is omitted, read from stdin.
     file: Option<PathBuf>,
