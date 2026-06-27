@@ -16,8 +16,6 @@ snowball:
     - ambient
 ---
 
-# Free-text operator approval
-
 ## Context and Problem Statement
 
 Operator submitted approval phrase: "looks good"

@@ -9,7 +9,7 @@ A general-purpose CLI utility that reads a file (or stdin) and prints selected l
 
 ## Surface
 
-```
+```text
 rd [OPTIONS] [FILE]
 
 Arguments:
@@ -35,7 +35,7 @@ Single positional arg. `-n` accepts one or more comma-separated range specs.
 Two files, two roles:
 
 | Unit | Where | Role |
-|------|-------|------|
+| --- | --- | --- |
 | `Range` + `RangeSet` | `src/range.rs` | Pure: parse, query |
 | `Cli` + `process` + `main` | `src/main.rs` | Impure: argv, IO, exit codes |
 
@@ -78,7 +78,7 @@ struct Cli {
 ### Range parsing rules
 
 | Input | Result |
-|-------|--------|
+| --- | --- |
 | `"5"` | `Range { start: 5, end: Some(5) }` |
 | `"5-"` | `Range { start: 5, end: None }` |
 | `"-20"` | `Range { start: 1, end: Some(20) }` |
@@ -136,7 +136,7 @@ Single pass. `BufRead::lines()` strips the trailing `\n` or `\r\n`; we re-emit `
 ## Error Handling
 
 | Failure | Exit | Stderr |
-|---------|------|--------|
+| --- | --- | --- |
 | Bad range string | 2 | `rd: invalid range '<input>': <reason>` |
 | File open failure | 1 | `rd: <path>: <reason>` |
 | IO during read/write | 1 | `rd: <source>: <reason>` |
@@ -156,11 +156,13 @@ Exit 2 distinguishes "you used me wrong" from "the data failed me." Matches the 
 `Range::parse`: all 10 cases from the parsing rules table above.
 
 `Range::contains`:
+
 - Bounded: `.contains(7) == true`; `.contains(4) == false`; `.contains(11) == false`
 - Open-ended: `Range { 5, None }.contains(usize::MAX) == true`
 - Open-start: `Range { 1, Some(20) }.contains(1) == true`; `.contains(0) == false`
 
 `RangeSet::parse_many` + `contains`:
+
 - `"10-20,30-40"` → contains 15 (true), 25 (false), 35 (true)
 - Empty input `[]` → contains nothing
 
@@ -169,7 +171,7 @@ Exit 2 distinguishes "you used me wrong" from "the data failed me." Matches the 
 Uses `std::process::Command` against the built binary. No additional dev-deps.
 
 | # | Command | Expect |
-|---|---------|--------|
+| --- | --- | --- |
 | 1 | `rd Cargo.toml` | stdout == file contents; exit 0 |
 | 2 | `rd Cargo.toml -n 1-1` | stdout == first line; exit 0 |
 | 3 | `rd Cargo.toml -n 1-` | stdout == full file; exit 0 |
@@ -204,7 +206,7 @@ Each of these is a one-line `clap` field or a small range-parser extension away 
 
 ## Files
 
-```
+```text
 Cargo.toml              # +clap derive
 src/main.rs             # Cli, process, main
 src/range.rs            # Range, RangeSet

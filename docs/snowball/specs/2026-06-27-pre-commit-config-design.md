@@ -19,7 +19,7 @@ Wire [pre-commit.com](https://pre-commit.com/) into the `rd` repo so every commi
 Two new tracked files at the repo root, plus a small addition to `README.md`:
 
 | File | Status | Purpose |
-|------|--------|---------|
+| --- | --- | --- |
 | `.pre-commit-config.yaml` | new | Hook definitions |
 | `.markdownlint.jsonc` | new | markdownlint-cli2 rule overrides |
 | `README.md` | edit | Add a "Development" subsection documenting the install steps |
@@ -126,7 +126,7 @@ MD033 (no inline HTML) stays enabled. The rule excludes HTML inside fenced code 
 
 Documented in the README "Development" section:
 
-```
+```bash
 pipx install pre-commit
 pre-commit install
 ```
@@ -153,7 +153,7 @@ Policy:
 ## Edge cases
 
 | Case | Behavior |
-|------|----------|
+| --- | --- |
 | Developer hasn't run `pre-commit install` | Commits proceed with no checks. README documents the install. |
 | `cargo` missing from PATH | `cargo-fmt` / `cargo-clippy` / `cargo-test` fail with `cargo: command not found`. pre-commit exits non-zero, commit is blocked. Error is self-explanatory. |
 | Large binary accidentally staged | `check-added-large-files` (default 500KB threshold) blocks the commit. Tunable via `args: [--maxkb=1024]` if needed. |
