@@ -51,10 +51,10 @@ impl Range {
             Some(e)
         };
 
-        if let Some(e) = end {
-            if start > e {
-                return Err(format!("start {} greater than end {}", start, e));
-            }
+        if let Some(e) = end
+            && start > e
+        {
+            return Err(format!("start {} greater than end {}", start, e));
         }
 
         Ok(Range { start, end })
