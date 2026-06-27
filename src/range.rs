@@ -239,7 +239,7 @@ mod contains_tests {
 
 #[cfg(test)]
 mod rangeset_tests {
-    use super::{Range, RangeSet};
+    use super::RangeSet;
 
     #[test]
     fn empty_set_contains_nothing() {
