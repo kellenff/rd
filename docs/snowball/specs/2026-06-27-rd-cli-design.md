@@ -85,6 +85,7 @@ struct Cli {
 | `"5-20"` | `Range { start: 5, end: Some(20) }` |
 | `""`, `"abc"`, `"-5-"` | `Err(String)` (malformed) |
 | `"20-5"`, `"5-0"` | `Err(String)` (start > end) |
+| `"0"`, `"0-5"` | `Err(String)` (line numbers are 1-indexed) |
 
 `RangeSet::parse_many(&["10-20,30-40".into()])` splits on `,` first, then parses each piece. Empty pieces (`"10,,20"`) are errors.
 
@@ -152,7 +153,7 @@ Exit 2 distinguishes "you used me wrong" from "the data failed me." Matches the 
 
 ### Unit tests in `src/range.rs`
 
-`Range::parse`: all 9 cases from the parsing rules table above.
+`Range::parse`: all 10 cases from the parsing rules table above.
 
 `Range::contains`:
 - Bounded: `.contains(7) == true`; `.contains(4) == false`; `.contains(11) == false`
