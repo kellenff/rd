@@ -26,7 +26,11 @@ fn whole_file_no_range() {
         .arg(cargo_toml_path())
         .output()
         .unwrap();
-    assert!(out.status.success(), "stderr: {}", String::from_utf8_lossy(&out.stderr));
+    assert!(
+        out.status.success(),
+        "stderr: {}",
+        String::from_utf8_lossy(&out.stderr)
+    );
     assert_eq!(out.stdout, cargo_toml_contents().as_bytes());
 }
 
@@ -39,7 +43,10 @@ fn single_range() {
     assert!(out.status.success());
     let contents = cargo_toml_contents();
     let first_line = contents.lines().next().unwrap();
-    assert_eq!(String::from_utf8_lossy(&out.stdout), format!("{}\n", first_line));
+    assert_eq!(
+        String::from_utf8_lossy(&out.stdout),
+        format!("{}\n", first_line)
+    );
 }
 
 #[test]
@@ -72,7 +79,11 @@ fn stdin_implicit() {
         .unwrap();
     child.stdin.take().unwrap().write_all(b"a\nb\nc\n").unwrap();
     let out = child.wait_with_output().unwrap();
-    assert!(out.status.success(), "stderr: {}", String::from_utf8_lossy(&out.stderr));
+    assert!(
+        out.status.success(),
+        "stderr: {}",
+        String::from_utf8_lossy(&out.stderr)
+    );
     assert_eq!(out.stdout, b"b\n");
 }
 
@@ -98,7 +109,12 @@ fn multi_range_comma() {
         .stdout(Stdio::piped())
         .spawn()
         .unwrap();
-    child.stdin.take().unwrap().write_all(b"1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n").unwrap();
+    child
+        .stdin
+        .take()
+        .unwrap()
+        .write_all(b"1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n")
+        .unwrap();
     let out = child.wait_with_output().unwrap();
     assert!(out.status.success());
     assert_eq!(out.stdout, b"2\n3\n7\n");
@@ -123,7 +139,11 @@ fn missing_file_exit_1() {
         .unwrap();
     assert_eq!(out.status.code(), Some(1));
     let stderr = String::from_utf8_lossy(&out.stderr);
-    assert!(stderr.contains("/no/such/file/rd-test-missing"), "stderr was: {}", stderr);
+    assert!(
+        stderr.contains("/no/such/file/rd-test-missing"),
+        "stderr was: {}",
+        stderr
+    );
 }
 
 #[test]

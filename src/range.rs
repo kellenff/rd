@@ -33,13 +33,17 @@ impl Range {
         let start: usize = if start_str.is_empty() {
             1
         } else {
-            start_str.parse().map_err(|_| format!("invalid start '{}'", start_str))?
+            start_str
+                .parse()
+                .map_err(|_| format!("invalid start '{}'", start_str))?
         };
 
         let end: Option<usize> = if end_str.is_empty() {
             None
         } else {
-            let e: usize = end_str.parse().map_err(|_| format!("invalid end '{}'", end_str))?;
+            let e: usize = end_str
+                .parse()
+                .map_err(|_| format!("invalid end '{}'", end_str))?;
             Some(e)
         };
 
@@ -93,22 +97,46 @@ mod parse_tests {
 
     #[test]
     fn parse_single_line() {
-        assert_eq!(Range::parse("5").unwrap(), Range { start: 5, end: Some(5) });
+        assert_eq!(
+            Range::parse("5").unwrap(),
+            Range {
+                start: 5,
+                end: Some(5)
+            }
+        );
     }
 
     #[test]
     fn parse_open_ended_end() {
-        assert_eq!(Range::parse("5-").unwrap(), Range { start: 5, end: None });
+        assert_eq!(
+            Range::parse("5-").unwrap(),
+            Range {
+                start: 5,
+                end: None
+            }
+        );
     }
 
     #[test]
     fn parse_open_start() {
-        assert_eq!(Range::parse("-20").unwrap(), Range { start: 1, end: Some(20) });
+        assert_eq!(
+            Range::parse("-20").unwrap(),
+            Range {
+                start: 1,
+                end: Some(20)
+            }
+        );
     }
 
     #[test]
     fn parse_bounded() {
-        assert_eq!(Range::parse("5-20").unwrap(), Range { start: 5, end: Some(20) });
+        assert_eq!(
+            Range::parse("5-20").unwrap(),
+            Range {
+                start: 5,
+                end: Some(20)
+            }
+        );
     }
 
     #[test]
@@ -145,7 +173,10 @@ mod contains_tests {
 
     #[test]
     fn contains_bounded_inside() {
-        let r = Range { start: 5, end: Some(10) };
+        let r = Range {
+            start: 5,
+            end: Some(10),
+        };
         assert!(r.contains(5));
         assert!(r.contains(7));
         assert!(r.contains(10));
@@ -153,7 +184,10 @@ mod contains_tests {
 
     #[test]
     fn contains_bounded_outside() {
-        let r = Range { start: 5, end: Some(10) };
+        let r = Range {
+            start: 5,
+            end: Some(10),
+        };
         assert!(!r.contains(4));
         assert!(!r.contains(11));
         assert!(!r.contains(0));
@@ -161,7 +195,10 @@ mod contains_tests {
 
     #[test]
     fn contains_open_ended_high() {
-        let r = Range { start: 5, end: None };
+        let r = Range {
+            start: 5,
+            end: None,
+        };
         assert!(r.contains(5));
         assert!(r.contains(100));
         assert!(r.contains(usize::MAX));
@@ -169,14 +206,20 @@ mod contains_tests {
 
     #[test]
     fn contains_open_ended_low() {
-        let r = Range { start: 5, end: None };
+        let r = Range {
+            start: 5,
+            end: None,
+        };
         assert!(!r.contains(4));
         assert!(!r.contains(0));
     }
 
     #[test]
     fn contains_open_start() {
-        let r = Range { start: 1, end: Some(20) };
+        let r = Range {
+            start: 1,
+            end: Some(20),
+        };
         assert!(r.contains(1));
         assert!(r.contains(20));
         assert!(!r.contains(0));
@@ -184,7 +227,10 @@ mod contains_tests {
 
     #[test]
     fn contains_single_line() {
-        let r = Range { start: 7, end: Some(7) };
+        let r = Range {
+            start: 7,
+            end: Some(7),
+        };
         assert!(r.contains(7));
         assert!(!r.contains(6));
         assert!(!r.contains(8));
