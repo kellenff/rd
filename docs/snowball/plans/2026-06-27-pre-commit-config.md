@@ -13,7 +13,7 @@
 ## File Structure
 
 | File | Status | Purpose |
-|------|--------|---------|
+| ------ | -------- | --------- |
 | `docs/snowball/specs/2026-06-27-rd-cli-design.md` | edit | Add blank lines around code fences/lists; add languages to fenced blocks; pad compact tables with spaces; add trailing newline if missing. |
 | `docs/snowball/plans/2026-06-27-rd-cli.md` | edit | Same fixes as above. Also escape `<RANGES>` inline-HTML-flag as `` `<RANGES>` ``. |
 | `docs/snowball/specs/2026-06-27-pre-commit-config-design.md` | edit | Add trailing newline (likely the only issue — file is recent). |
@@ -55,7 +55,7 @@ Expected: counts per rule (MD031, MD032, MD040, MD047, MD060, MD033 are likely) 
 For each unique rule, write the fix pattern to `/tmp/mdl-fixes.md`:
 
 | Rule | Fix |
-|------|-----|
+| ------ | ----- |
 | MD031 (blanks-around-fences) | Insert a blank line immediately before and after every ` ``` ` fence. |
 | MD032 (blanks-around-lists) | Insert a blank line immediately before and after every list. |
 | MD033 (no-inline-html) | Wrap the offending element in backticks to render it as inline code (e.g. `<RANGES>` → `` `<RANGES>` ``). |
@@ -79,6 +79,7 @@ If the audit files are intentionally ephemeral, omit this commit and proceed.
 ## Task 2: Fix existing markdown files to comply with markdownlint defaults
 
 **Files:**
+
 - Modify: `docs/snowball/specs/2026-06-27-rd-cli-design.md`
 - Modify: `docs/snowball/plans/2026-06-27-rd-cli.md`
 - Modify: `docs/snowball/specs/2026-06-27-pre-commit-config-design.md`
@@ -143,6 +144,7 @@ git commit -m "docs: fix markdownlint violations in existing spec/plan files"
 ## Task 3: Create `.markdownlint.jsonc` with the spec-approved overrides
 
 **Files:**
+
 - Create: `.markdownlint.jsonc`
 
 - [ ] **Step 1: Write the config**
@@ -182,6 +184,7 @@ git commit -m "chore: add markdownlint config (relax MD013, MD041)"
 ## Task 4: Create `.pre-commit-config.yaml`
 
 **Files:**
+
 - Create: `.pre-commit-config.yaml`
 
 - [ ] **Step 1: Resolve latest stable upstream tags (if not already pinned)**
@@ -192,6 +195,7 @@ git ls-remote --tags --sort=-v:refname https://github.com/pre-commit/pre-commit-
 ```
 
 Expected (as of June 2026):
+
 - markdownlint-cli2 → `refs/tags/v0.22.1`
 - pre-commit-hooks → `refs/tags/v6.0.0`
 
@@ -283,6 +287,7 @@ git commit -m "ci: add pre-commit config (cargo fmt/clippy/test, markdownlint, s
 ## Task 5: Create `README.md`
 
 **Files:**
+
 - Create: `README.md`
 
 - [ ] **Step 1: Confirm no README exists**
@@ -295,45 +300,17 @@ Expected: `MISSING`.
 
 - [ ] **Step 2: Write a minimal `README.md`**
 
-Create `README.md` at the repo root:
+Create `README.md` at the repo root with this content:
 
-```markdown
-# rd
-
-Read files with optional line ranges. A `sed -n` / `head` replacement.
-
-## Usage
-
-```
-rd [OPTIONS] [FILE]
-```
-
-See `rd --help` for the full option list.
-
-## Development
-
-This repo uses [pre-commit](https://pre-commit.com/) to run `cargo fmt --check`,
-`cargo clippy`, `cargo test`, markdownlint-cli2, and the standard pre-commit-hooks
-on every commit.
-
-### Install
-
-```
-pipx install pre-commit
-pre-commit install
-```
-
-`pipx` is recommended because it isolates the tool from system Python. Alternatives:
-`brew install pre-commit` (macOS) or `pip install --user pre-commit`.
-
-### Run hooks on demand
-
-```
-pre-commit run --all-files
-```
-
-This is also the command CI would invoke.
-```
+- An H1 title `# rd`
+- A short description: "Read files with optional line ranges. A `sed -n` / `head` replacement."
+- A `## Usage` section that mentions `rd [OPTIONS] [FILE]` and points to `rd --help` for full options
+- A `## Development` section that:
+  - States the repo uses pre-commit.com
+  - Lists what runs on every commit: `cargo fmt --check`, `cargo clippy`, `cargo test`, markdownlint-cli2, standard pre-commit-hooks
+  - Includes a `### Install` subsection with `pipx install pre-commit` and `pre-commit install`
+  - Mentions `pipx` is recommended for Python isolation; lists `brew install pre-commit` (macOS) and `pip install --user pre-commit` as alternatives
+  - Includes a `### Run hooks on demand` subsection showing `pre-commit run --all-files` and noting it's also the command CI would invoke
 
 - [ ] **Step 3: Verify the README lints cleanly**
 
