@@ -116,3 +116,7 @@ target/
 
 # MSVC Windows builds of rustc generate these, which store debugging information
 *.pdb
+
+# Ephemeral markdownlint audit snapshots (Task 1 pre-commit-config plan).
+# Fix patterns are kept in the plan doc; raw audit output lives in /tmp/.
+docs/snowball/audits/
